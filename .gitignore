@@ -1,0 +1,26 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Simulation outputs & local media
+practice/
+results/
+experiments/
+*.mp4
+*.wav
+*.pdf
+*.docx
+*.zip
+*.rar
+
+# Private competition configs
+config/official.npz
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

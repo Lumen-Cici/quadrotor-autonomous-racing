@@ -1,0 +1,23 @@
+{
+  "method": "填写你的设计思路",
+  "questions": [
+    {
+      "label": "方法说明",
+      "gate": 2,
+      "pre": 3,
+      "post": 1,
+      "body": "结合画面介绍自己的方法。"
+    }
+  ],
+  "review": [
+    {
+      "title": "关键赛段",
+      "label": "实验观察",
+      "gate": 2,
+      "pre": 3,
+      "post": 1,
+      "side": false,
+      "body": "在这里写下你观察到的现象和解释。"
+    }
+  ]
+}
