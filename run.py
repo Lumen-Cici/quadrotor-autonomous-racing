@@ -1,4 +1,4 @@
-"""统一比赛入口。默认使用课程练习配置，正式批次交赛前分发的 official.npz。"""
+"""统一比赛入口。默认使用内置练习配置，正式批次可加载 official.npz。"""
 import os
 os.environ["OPENBLAS_NUM_THREADS"]="1"
 import argparse, csv,json,hashlib,sys
@@ -128,7 +128,7 @@ def fly(name,seed,gates,nominal,params,dest=None,hook=None,debug=False):
 
 def statistics(project,rows):
     """按原始日志统计完赛情况和有效用时。"""
-    if project!='P1':raise ValueError('作业编号错误')
+    if project!='P1':raise ValueError('无效的项目编号')
     finishes={r['name']:r['time_s'] for r in rows if r['status']=='finish'}
     times=sorted(finishes[n] for n in ('T1','T2','T3') if n in finishes)
     wins=[f'R{j:02}' in finishes for j in range(1,11)]
@@ -157,11 +157,11 @@ def main():
     config=ROOT/'config'
     param=json.loads((config/'parameters.yaml').read_text('utf8'))
     project=param['project']
-    if project!='P1':sys.exit('作业编号与工程不符')
+    if project!='P1':sys.exit('项目编号与工程不符')
     if args.batch=='official' and 'noise' in param:sys.exit('比赛不得更改噪声')
     nom=np.array(json.loads((config/'map.json').read_text()),float)
     src=config/(args.batch+'.npz')
-    if not src.exists():sys.exit('请将课程发布的正式比赛配置存为 config/official.npz')
+    if not src.exists():sys.exit('请将正式比赛配置存为 config/official.npz')
     cases=np.load(src)
     out=ROOT/('results' if args.batch=='official' else 'practice')
     out.mkdir(exist_ok=True)
@@ -169,7 +169,7 @@ def main():
         required=['T1','T2','T3']+[f'R{i:02}' for i in range(1,11)]
         if (cases['names'].tolist()!=required or cases['maps'].shape!=(13,12,5)
                 or cases['seeds'].shape!=(13,)):
-            sys.exit('请使用作业一的正式配置，含 13 场十二环赛道。')
+            sys.exit('请使用十二环赛道正式配置（含 13 场）。')
     fingerprint=sources(src)
     rows=[]
     for name,seed,gates in zip(cases['names'],cases['seeds'],cases['maps']):

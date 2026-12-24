@@ -1,4 +1,22 @@
-# Quadrotor Autonomous Racing: Discrete State Estimation, Trajectory Planning & Optimal Control
+<div align="center">
+
+<h1>Quadrotor Autonomous Racing: Discrete State Estimation, Trajectory Planning &amp; Optimal Control</h1>
+
+<p>
+  <a href="https://github.com/Lumen-Cici/quadrotor-autonomous-racing/actions/workflows/ci.yml"><img src="https://github.com/Lumen-Cici/quadrotor-autonomous-racing/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+"/></a>
+  <a href="https://mujoco.org/"><img src="https://img.shields.io/badge/Simulator-MuJoCo%204.0-EA580C" alt="MuJoCo 4.0"/></a>
+  <img src="https://img.shields.io/badge/Official%20Race-13%2F13%20(100%25)-22C55E" alt="13/13 Finish"/>
+  <img src="https://img.shields.io/badge/Monte%20Carlo-49%2F50%20(98%25)-10B981" alt="49/50 Monte Carlo"/>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-F59E0B" alt="MIT License"/></a>
+  <a href="https://github.com/Lumen-Cici/quadrotor-autonomous-racing/stargazers"><img src="https://img.shields.io/github/stars/Lumen-Cici/quadrotor-autonomous-racing?style=flat&color=38BDF8" alt="GitHub Stars"/></a>
+</p>
+
+<p>
+  <b>简体中文</b> · <a href="./README_EN.md">English</a> · <a href="./CHANGELOG.md">更新日志</a> · <a href="https://github.com/Lumen-Cici/quadrotor-neural-wind-control">续作 Part 2：随机风场神经网络抗扰竞速</a>
+</p>
+
+</div>
 
 基于 **MuJoCo 6-DOF 刚体物理引擎** 与纯 **NumPy** 实现的四旋翼无人机三维自主竞速全链路控制系统，覆盖 **离散动力学建模与内环辨识 → 多速率 9 维扰动观测卡尔曼滤波（DOB-KF）→ 全局 Minimum-Jerk 切弯避框规划 → 离散 LQR 叠加逆动力学与风扰前馈复合控制**。
 
@@ -123,7 +141,13 @@ python scripts/ch4_control.py
 
 ---
 
-## 许可与说明
+## 系列项目
 
-- 本仓库仅作为个人学习与工程控制算法研究展示，已移除所有个人隐私信息与特定考核私有测试数据；
-- 欢迎交流四旋翼离散建模、扰动观测器（DOB-KF）、Minimum-Jerk 轨迹规划及内环逆动力学前馈控制思路。
+- **Part 1 — 本仓库（quadrotor-autonomous-racing）**：MuJoCo 12 环三维自主竞速（多速率 9D DOB-KF + 全局 Minimum-Jerk 切弯避框 + 离散 LQR 叠加二阶内环逆动力学与 DOB 前馈）。
+- **Part 2 — [quadrotor-neural-wind-control](https://github.com/Lumen-Cici/quadrotor-neural-wind-control)**：升级至复杂随机阵风与 16 道矩形门/三层叠置塔门赛道，引入 $D_4$ 群等变 DAgger + 集成蒸馏纯 NumPy 神经网络前瞻预测与执行器抗饱和在线时间缩放。
+
+---
+
+## License
+
+[MIT](./LICENSE) — 欢迎交流四旋翼离散建模、扰动观测器（DOB-KF）、Minimum-Jerk 轨迹规划及内环逆动力学前馈控制思路；如果项目对你有参考价值，欢迎点个 ⭐ Star！

@@ -44,7 +44,7 @@ def model_xml(gates):
             rotors.append(f'<geom class="visual" type="cylinder" size=".04 .007" '
                           f'pos="{x} {y} .025" rgba=".20 .27 .32 1"/>')
     return (
-        '<mujoco model="SZU_race">'
+        '<mujoco model="quadrotor_race">'
         f'<option timestep="{DT}" gravity="0 0 -9.81" integrator="RK4"/>'
         '<default><default class="visual"><geom contype="0" conaffinity="0" '
         'group="2" mass="0"/></default></default>'

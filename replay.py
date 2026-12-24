@@ -1,5 +1,5 @@
 """赛后录制器。只读裁判记录，不参与飞行决策。
-python replay.py --author "姓名  学号" --notes notes.json --output video.mp4
+python replay.py --author "Author" --notes notes.json --output video.mp4
 python replay.py --run T1 --output flight.mp4
 """
 from __future__ import annotations
@@ -541,7 +541,7 @@ def training_panel(csvpath):
 def load_result(root):
     s=json.loads((root/"summary.json").read_text(encoding="utf-8-sig"))
     if s.get("project")!="P1" or not s.get("runs"):
-        raise SystemExit("请使用本作业的有效记录。")
+        raise SystemExit("请使用本工程的有效仿真记录。")
     if s.get("batch")=="official":
         from run import statistics
         fields=statistics(s["project"],s["runs"])
@@ -603,7 +603,7 @@ def generate(root,s,author,notes,only=None,rate=1):
                 if kind=="intro":
                     angle=83+16*u
                     render=v.render(fl,t,angle)
-                    frame=cover(render,fl,s,author,notes.get("method","见课程报告。"))
+                    frame=cover(render,fl,s,author,notes.get("method",""))
                 else:
                     side=gate if (kind=="review" or kind=="question") and item.get("side") and gate<=fl.n else None
                     render=v.render(fl,t,side=side)
@@ -650,7 +650,7 @@ def main():
     ap=argparse.ArgumentParser(description="根据裁判实测文件渲染赛后录像，不运行控制程序。")
     ap.add_argument("--results",type=Path,default=Path("results"),help="裁判输出目录，可切换为 practice")
     ap.add_argument("--output",type=Path,default=Path("replay.mp4"))
-    ap.add_argument("--author",default="请填写姓名与学号")
+    ap.add_argument("--author",default="")
     ap.add_argument("--notes",type=Path,help="自定义说明 JSON 文件")
     ap.add_argument("--audio",type=Path,help="可选的完整配音 WAV 文件，开头从视频零秒算起")
     ap.add_argument("--run",help="只回放一场，例如 T1 或 demo")
